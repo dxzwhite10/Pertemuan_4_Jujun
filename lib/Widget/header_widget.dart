@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class HeaderWidget extends StatelessWidget {
-  
-  const HeaderWidget({super.key,});
+  final String name;
+  final String role;
+  final int level;
+  final String rank;
+
+  const HeaderWidget({super.key, required this.name, required this.role, required this.level, required this.rank});
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +41,7 @@ class HeaderWidget extends StatelessWidget {
                     borderRadius: BorderRadius.circular(999),
                     color: Colors.black,
                   ),
-                  child: Text("Level 10",
+                  child: Text("Level $level",
                   style: TextStyle(
                     color: Colors.amberAccent,
                     fontSize: 15,
@@ -52,14 +57,14 @@ class HeaderWidget extends StatelessWidget {
             child: Column(
               crossAxisAlignment: .start,
               children: [
-                Text("jujun munawar",
+                Text(name,
                 style: TextStyle(
                   color: Colors.black,
                   fontWeight: .bold,
                   fontSize: 16
                 ),
                 ),
-                Text("Warrior",
+                Text(role,
                 style: TextStyle(
                   color: Colors.black,
                   fontSize: 14
@@ -67,6 +72,20 @@ class HeaderWidget extends StatelessWidget {
                 )
               ],
             ),
+          ),
+          Container(
+            padding:  EdgeInsets.symmetric(horizontal: 16),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(4)
+            ),
+            child: Text(rank, style : GoogleFonts.bubblegumSans(
+              textStyle: TextStyle(
+                color : Colors.redAccent,
+                fontSize: 36,
+                fontWeight: .bold
+            )),
+          )
           )
 
         ],

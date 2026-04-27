@@ -21,9 +21,9 @@ const ChipWidgets({super.key, required this.color, required this.label, required
       ),
       child : Row(
         children: [
-          Icon(Icons.favorite, size: 18, color: Colors.red,),
+          Icon(icon, size: 18, color: color),
           SizedBox(width: 8,),
-          Text("HP : ",),
+          Text(label),
           Text(value.toString(), style: const TextStyle(
             fontWeight: FontWeight.bold,
           ),)
