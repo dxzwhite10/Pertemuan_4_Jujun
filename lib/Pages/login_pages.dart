@@ -26,7 +26,7 @@ class _LoginPagesState extends State<LoginPages> {
             TextFormField(
               controller: _namecontroller,
               decoration: InputDecoration(
-                label: Text("Nama"),
+                label: Text("NAMA"),
                 hint: Text("Masukan Nama"),
                 enabledBorder: OutlineInputBorder(
                   borderSide: BorderSide(color: Colors.blue, width: 2)
@@ -52,13 +52,24 @@ class _LoginPagesState extends State<LoginPages> {
             TextFormField(
               controller: _levelcontroller,
               decoration: InputDecoration(
+                label: Text("LEVEL"),
                 hintText: "Masukan Level",
                 border: OutlineInputBorder(),
               ),
+              validator: (value){
+                if (value == null || value.isEmpty){
+                  return "Level Tidak Boleh Kosong";
+                }
+                if (int.tryParse(value) == null){
+                  return "Level Harus Berupa Angka";
+                }
+                return null;
+              },
             ),
             TextFormField(
               controller: _rankcontroller,
               decoration: InputDecoration(
+                label: Text("RANK"),
                 hintText: "Masukan Rank",
                 border: OutlineInputBorder(),
               ),
@@ -66,6 +77,7 @@ class _LoginPagesState extends State<LoginPages> {
             TextFormField(
               controller: _jobcontroller,
               decoration: InputDecoration(
+                label: Text("JOB"),
                 hintText: "Masukan Job",
                 border: OutlineInputBorder(),
               ),
@@ -86,7 +98,7 @@ class _LoginPagesState extends State<LoginPages> {
                     );
                   }
                 },
-                child: Text("Login"),
+                child: Text("Welcome to Adventure Guild"),
               ),
             )
           ],
