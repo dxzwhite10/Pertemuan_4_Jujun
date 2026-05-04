@@ -27,7 +27,7 @@ class HeaderWidget extends StatelessWidget {
             children: [
               CircleAvatar(
                 radius: 40,
-                backgroundImage: NetworkImage("https://avatars.githubusercontent.com/u/109644583?v=4"),
+                backgroundImage: NetworkImage("https://plus.unsplash.com/premium_photo-1738740635864-de9a51d7e8de?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8cHJvZmlsZSUyMGFuaW1lfGVufDB8fDB8fHww"),
               ),
               Positioned(
                 //right: 2,

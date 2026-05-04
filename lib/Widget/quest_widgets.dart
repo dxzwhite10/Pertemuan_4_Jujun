@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
-
+import 'package:jujunmunawar_2306148_4/Pages/Detail_quest_page.dart';
 class QuestWidget extends StatefulWidget {
   final String quest;
   final String cost;
   final Color textColor;
   final IconData icon;
+  final String description; 
 
   const QuestWidget({
     super.key,
@@ -12,6 +13,7 @@ class QuestWidget extends StatefulWidget {
     required this.cost,
     required this.textColor,
     required this.icon,
+    required this.description, 
   });
 
   @override
@@ -24,47 +26,26 @@ class _QuestWidgetState extends State<QuestWidget> {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () {
-        if (isAccepted) return; // 
-
-        showDialog(
-          context: context,
-          builder: (context) {
-            return AlertDialog(
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(16),
-              ),
-              title: const Text("Terima Quest"),
-              content: Text(
-                  "Apakah kamu ingin menerima quest \"${widget.quest}\"?"),
-              actions: [
-                TextButton(
-                  onPressed: () {
-                    Navigator.pop(context);
-                  },
-                  child: const Text("Batal"),
-                ),
-                ElevatedButton(
-                  onPressed: () {
-                    setState(() {
-                      isAccepted = true; // 
-                    });
-                    Navigator.pop(context);
-
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text("Quest diterima!"),
-                      ),
-                    );
-                  },
-                  child: const Text("Terima"),
-                ),
-              ],
-            );
-          },
+      onTap: () async {
+        // Navigasi ke DetailQuestPage
+        await Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => DetailQuestPage(
+              quest: widget.quest,
+              cost: widget.cost,
+              icon: widget.icon,
+              description: widget.description, // Contoh deskripsi, bisa disesuaikan", 
+            ),
+          ),
         );
-      },
 
+        // Setelah kembali dari DetailQuestPage, tandai quest sebagai accepted
+        setState(() {
+          isAccepted = true;
+        });
+
+      },
       borderRadius: BorderRadius.circular(16),
       child: Ink(
         padding: const EdgeInsets.all(12),
